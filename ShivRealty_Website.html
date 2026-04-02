@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiv Realty — Ahmedabad's Trusted Real Estate Partner</title>
+<meta name="description" content="Shiv Realty — Premier real estate channel partner in Ahmedabad since 2016. Find your dream home in South Bopal, Shela, Zundal, Science City and West Ahmedabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #b8860b; --gold-bright: #d4a017; --gold-light: #f0c040;
+  --gold-dim: rgba(184,134,11,0.12); --gold-border: rgba(184,134,11,0.25);
+  --bg: #fafaf7; --bg2: #f4f3ee; --bg3: #eeecea; --surface: #ffffff;
+  --surface2: #f8f7f2;
+  --text: #1a1a2e; --text2: #3d3d5c; --text3: #777;
+  --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.07); --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+  --nav-h: 72px; --radius: 14px; --radius-sm: 8px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg: #08080f; --bg2: #0d0d1a; --bg3: #111122; --surface: #0f0f20; --surface2: #131326;
+  --text: #e8e8f5; --text2: #a0a0c8; --text3: #5a5a80;
+  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4); --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+  --gold: #c9a84c; --gold-bright: #f0c858; --gold-dim: rgba(201,168,76,0.12); --gold-border: rgba(201,168,76,0.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden;transition:background var(--transition),color var(--transition);}
+::-webkit-scrollbar{width:5px;} ::-webkit-scrollbar-track{background:var(--bg2);} ::-webkit-scrollbar-thumb{background:var(--gold-border);border-radius:3px;}
+img{max-width:100%;}
+a{text-decoration:none;color:inherit;}
+
+/* =========== NAVBAR =========== */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;padding:0 5%;transition:all var(--transition);}
+.nav.scrolled{background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(12px);}
+.nav-logo{display:flex;align-items:center;gap:12px;flex:1;}
+.nav-logo img{height:44px;width:auto;object-fit:contain;}
+.nav-logo-text{display:flex;flex-direction:column;}
+.nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);letter-spacing:0.08em;line-height:1.1;}
+.nav-logo-sub{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text3);}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-link{font-size:0.85rem;font-weight:500;color:var(--text2);transition:color 0.2s;position:relative;padding-bottom:2px;}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--gold);transition:width 0.25s;}
+.nav-link:hover{color:var(--gold);} .nav-link:hover::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:12px;margin-left:32px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border2);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all 0.2s;color:var(--text2);}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold);}
+.nav-cta{padding:9px 20px;background:var(--gold);color:#fff;border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;transition:all 0.2s;border:none;cursor:pointer;}
+.nav-cta:hover{background:var(--gold-bright);transform:translateY(-1px);box-shadow:0 4px 16px rgba(184,134,11,0.3);}
+.nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--text);}
+
+/* =========== HERO =========== */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 5%;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);z-index:0;}
+[data-theme="light"] .hero-bg{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 45%,#0f3460 100%);}
+.hero-particles{position:absolute;inset:0;z-index:1;overflow:hidden;}
+.hero-content{position:relative;z-index:3;max-width:680px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,134,11,0.15);border:1px solid rgba(184,134,11,0.3);padding:6px 16px;border-radius:20px;margin-bottom:24px;animation:fadeUp 0.8s 0.2s both;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);animation:pulse 2s infinite;}
+.hero-badge-text{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-bright);font-weight:600;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:600;line-height:1.08;color:#fff;margin-bottom:20px;animation:fadeUp 0.8s 0.35s both;}
+.hero-title em{color:var(--gold-bright);font-style:italic;}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:36px;max-width:520px;animation:fadeUp 0.8s 0.5s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 0.8s 0.65s both;}
+.btn-gold{padding:14px 28px;background:var(--gold);color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;}
+.btn-gold:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,134,11,0.4);}
+.btn-outline{padding:14px 28px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.35);border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{border-color:var(--gold-bright);color:var(--gold-bright);transform:translateY(-2px);}
+.hero-right{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:3;animation:fadeLeft 1s 0.4s both;}
+.hero-card-stack{position:relative;width:340px;}
+.hero-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:20px;color:#fff;}
+.hero-card.main{z-index:2;}
+.hero-card.float1{position:absolute;top:-20px;right:-20px;width:180px;background:rgba(184,134,11,0.25);border-color:rgba(184,134,11,0.4);z-index:3;animation:float 4s ease-in-out infinite;}
+.hero-card.float2{position:absolute;bottom:-24px;left:-28px;width:200px;background:rgba(15,52,96,0.6);z-index:1;animation:float 5s ease-in-out 1s infinite;}
+.hero-stat-val{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold-bright);line-height:1;}
+.hero-stat-label{font-size:0.72rem;color:rgba(255,255,255,0.7);margin-top:4px;letter-spacing:0.08em;}
+.hero-prop-img{width:100%;height:160px;background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:12px;}
+.hero-prop-name{font-size:1rem;font-weight:600;margin-bottom:4px;}
+.hero-prop-price{color:var(--gold-bright);font-weight:700;}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.5);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;animation:fadeUp 1s 1s both;}
+.scroll-arrow{width:24px;height:24px;border-right:2px solid rgba(255,255,255,0.4);border-bottom:2px solid rgba(255,255,255,0.4);transform:rotate(45deg);animation:scrollBounce 2s ease-in-out infinite;}
+
+/* =========== STATS BAND =========== */
+.stats-band{background:var(--gold);padding:40px 5%;}
+[data-theme="dark"] .stats-band{background:linear-gradient(90deg,#1a1100,#2a1d00,#1a1100);}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat-item{text-align:center;color:#fff;}
+[data-theme="dark"] .stat-item{color:var(--gold-bright);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;line-height:1;}
+[data-theme="dark"] .stat-num{color:var(--gold-bright);}
+.stat-lbl{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;margin-top:4px;}
+[data-theme="dark"] .stat-lbl{color:var(--text2);}
+
+/* =========== SECTIONS =========== */
+section{padding:88px 5%;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.tag{display:inline-block;padding:5px 16px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:20px;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--text);line-height:1.15;margin-bottom:12px;}
+.section-title em{color:var(--gold);font-style:italic;}
+.section-sub{font-size:1rem;color:var(--text3);max-width:540px;line-height:1.7;}
+
+/* =========== SERVICES =========== */
+.services-bg{background:var(--bg2);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.service-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;transition:all var(--transition);position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transform:scaleX(0);transform-origin:left;transition:transform var(--transition);}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold-border);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{width:52px;height:52px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:10px;}
+.service-desc{font-size:0.87rem;color:var(--text3);line-height:1.65;}
+
+/* =========== PROJECTS =========== */
+.projects-filter{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 24px;}
+.filter-btn{padding:7px 18px;border:1.5px solid var(--border2);background:var(--surface);border-radius:20px;font-size:0.8rem;font-weight:500;cursor:pointer;color:var(--text2);font-family:inherit;transition:all 0.2s;}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all var(--transition);cursor:pointer;}
+.proj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--gold-border);}
+.proj-img{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.proj-img-inner{font-size:4rem;z-index:1;}
+.proj-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.6));z-index:2;}
+.proj-badge{position:absolute;top:12px;right:12px;z-index:3;padding:3px 10px;border-radius:20px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+.proj-featured{position:absolute;top:12px;left:12px;z-index:3;background:var(--gold);color:#fff;padding:3px 8px;border-radius:20px;font-size:0.62rem;font-weight:700;}
+.proj-body{padding:18px;}
+.proj-developer{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);font-weight:600;margin-bottom:5px;}
+.proj-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.proj-location{font-size:0.8rem;color:var(--text3);display:flex;align-items:center;gap:4px;margin-bottom:12px;}
+.proj-meta{display:flex;justify-content:space-between;align-items:flex-end;}
+.proj-price{font-weight:700;color:var(--gold);font-size:0.95rem;}
+.proj-config{font-size:0.75rem;color:var(--text3);}
+.proj-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.proj-possession{font-size:0.72rem;color:var(--text3);}
+.proj-btn{font-size:0.75rem;color:var(--gold);font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;display:flex;align-items:center;gap:4px;}
+.proj-btn:hover{text-decoration:underline;}
+
+/* =========== AREAS =========== */
+.areas-bg{background:var(--bg2);}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;}
+.area-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;transition:all var(--transition);cursor:pointer;text-align:center;}
+.area-card:hover{border-color:var(--gold-border);transform:translateY(-3px);box-shadow:var(--shadow);}
+.area-icon{font-size:2.2rem;margin-bottom:12px;}
+.area-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.area-sub{font-size:0.75rem;color:var(--text3);}
+.area-card.featured{background:var(--gold-dim);border-color:var(--gold-border);}
+.area-card.featured .area-name{color:var(--gold);}
+
+/* =========== WHY US =========== */
+.whyus-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.whyus-img{position:relative;}
+.whyus-main-card{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-radius:20px;padding:40px;color:#fff;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;}
+.whyus-main-card::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(184,134,11,0.08);}
+.whyus-main-card::after{content:'';position:absolute;bottom:-30px;left:-30px;width:150px;height:150px;border-radius:50%;background:rgba(15,52,96,0.3);}
+.whyus-logo-big{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.1em;z-index:1;}
+.whyus-est{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:8px;z-index:1;}
+.whyus-float{position:absolute;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:12px 16px;z-index:2;}
+.whyus-float.f1{top:-20px;right:-30px;text-align:center;}
+.whyus-float.f2{bottom:-20px;left:-30px;}
+.whyus-float-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold-bright);line-height:1;}
+.whyus-float-label{font-size:0.65rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.1em;}
+.whyus-points{display:flex;flex-direction:column;gap:20px;}
+.whyus-point{display:flex;gap:16px;align-items:flex-start;}
+.whyus-point-icon{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--gold-dim);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.whyus-point-title{font-weight:600;color:var(--text);margin-bottom:4px;}
+.whyus-point-desc{font-size:0.87rem;color:var(--text3);line-height:1.6;}
+
+/* =========== TESTIMONIALS =========== */
+.testimonials-bg{background:var(--bg2);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all var(--transition);}
+.testi-card:hover{box-shadow:var(--shadow-lg);border-color:var(--gold-border);transform:translateY(-3px);}
+.testi-stars{color:var(--gold-bright);font-size:0.9rem;margin-bottom:14px;letter-spacing:2px;}
+.testi-text{font-size:0.9rem;color:var(--text2);line-height:1.7;margin-bottom:20px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:var(--gold);}
+.testi-name{font-weight:600;font-size:0.87rem;color:var(--text);margin-bottom:2px;}
+.testi-meta{font-size:0.72rem;color:var(--text3);}
+
+/* =========== CONTACT =========== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:24px;}
+.contact-item{display:flex;gap:16px;align-items:flex-start;}
+.contact-icon{width:44px;height:44px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.contact-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text3);margin-bottom:4px;font-weight:600;}
+.contact-val{font-size:0.95rem;color:var(--text);font-weight:500;}
+.contact-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.form-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text3);font-weight:600;}
+.form-input,.form-select,.form-textarea{background:var(--bg2);border:1.5px solid var(--border2);border-radius:var(--radius-sm);padding:11px 14px;color:var(--text);font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;width:100%;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-select option{background:var(--surface);}
+.submit-btn{width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.95rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.submit-btn:hover{background:var(--gold-bright);transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,134,11,0.35);}
+
+/* =========== FOOTER =========== */
+footer{background:#0d0d1a;color:rgba(255,255,255,0.75);padding:56px 5% 24px;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.08em;margin-bottom:8px;}
+.footer-brand-desc{font-size:0.82rem;line-height:1.65;color:rgba(255,255,255,0.5);margin-bottom:20px;}
+.footer-socials{display:flex;gap:10px;}
+.footer-social{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:0.9rem;cursor:pointer;transition:all 0.2s;}
+.footer-social:hover{border-color:var(--gold);color:var(--gold-bright);}
+.footer-col-title{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold-bright);font-weight:600;margin-bottom:16px;}
+.footer-link{display:block;font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:8px;transition:color 0.2s;cursor:pointer;}
+.footer-link:hover{color:var(--gold-bright);}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.35);}
+.footer-rera{font-size:0.72rem;color:rgba(255,255,255,0.3);}
+
+/* =========== FLOATING WHATSAPP =========== */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.wa-btn{width:58px;height:58px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.5);cursor:pointer;transition:all 0.3s;animation:waFloat 3s ease-in-out infinite;}
+.wa-btn:hover{transform:scale(1.12);box-shadow:0 8px 32px rgba(37,211,102,0.6);}
+.wa-btn svg{width:30px;height:30px;fill:#fff;}
+.wa-tooltip{background:#fff;color:#333;padding:6px 12px;border-radius:20px;font-size:0.78rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.12);white-space:nowrap;opacity:0;transform:translateX(8px);transition:all 0.25s;pointer-events:none;}
+.wa-float:hover .wa-tooltip{opacity:1;transform:none;}
+
+/* =========== MODAL =========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;animation:modalIn 0.3s;}
+.modal-close{float:right;background:var(--bg2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--text2);}
+.modal-close:hover{background:var(--border2);}
+.modal-proj-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:var(--bg2);border-radius:12px 12px 0 0;}
+.modal-body{padding:28px;}
+.modal-developer{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);font-weight:600;margin-bottom:6px;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.modal-location{font-size:0.87rem;color:var(--text3);margin-bottom:20px;}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.modal-info-item{background:var(--bg2);border-radius:var(--radius-sm);padding:12px;}
+.modal-info-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text3);font-weight:600;margin-bottom:4px;}
+.modal-info-val{font-size:0.9rem;font-weight:600;color:var(--text);}
+.modal-info-val.gold{color:var(--gold);}
+.modal-amenities{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.amenity-tag{padding:4px 12px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:20px;font-size:0.72rem;color:var(--gold);font-weight:500;}
+.modal-desc{font-size:0.87rem;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+.modal-actions{display:flex;gap:12px;}
+.btn-modal-primary{flex:1;padding:12px;background:var(--gold);color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.btn-modal-primary:hover{background:var(--gold-bright);}
+.btn-modal-wa{flex:1;padding:12px;background:#25d366;color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-modal-wa:hover{background:#20c05e;}
+
+/* =========== ANIMATIONS =========== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes waFloat{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes scrollBounce{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(5px);}}
+@keyframes modalIn{from{opacity:0;transform:scale(0.96) translateY(12px);}to{opacity:1;transform:none;}}
+@keyframes countUp{from{opacity:0;}to{opacity:1;}}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s,transform 0.7s;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity 0.7s,transform 0.7s;}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity 0.7s,transform 0.7s;}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* =========== MOBILE =========== */
+@media(max-width:900px){
+  .hero-right,.hero-card-stack{display:none;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .projects-grid{grid-template-columns:1fr 1fr;}
+  .areas-grid{grid-template-columns:repeat(2,1fr);}
+  .whyus-grid{grid-template-columns:1fr;}
+  .testimonials-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .nav-links,.nav-actions{display:none;}
+  .nav-mobile-btn{display:block;}
+}
+@media(max-width:600px){
+  section{padding:56px 5%;}
+  .services-grid,.projects-grid,.areas-grid,.testimonials-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .hero-btns{flex-direction:column;}
+}
+
+/* LOADING */
+#page-loader{position:fixed;inset:0;background:#0d0d1a;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity 0.5s;}
+#page-loader.hidden{opacity:0;pointer-events:none;}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.12em;animation:fadeUp 0.6s 0.2s both;}
+.loader-bar{width:120px;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;overflow:hidden;margin-top:4px;}
+.loader-fill{height:100%;background:var(--gold-bright);border-radius:1px;animation:loadFill 1.5s forwards;}
+@keyframes loadFill{from{width:0;}to{width:100%;}}
+
+/* MOBILE NAV */
+.mobile-menu{position:fixed;inset:0;background:var(--surface);z-index:999;padding:80px 5% 40px;display:flex;flex-direction:column;gap:20px;transform:translateX(100%);transition:transform var(--transition);}
+.mobile-menu.open{transform:none;}
+.mobile-menu .nav-link{font-size:1.2rem;padding:12px 0;border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo">🏛 SHIV REALTY</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo">
+    <img src="Shivrealtylogo.png" alt="Shiv Realty" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="nav-logo-text" id="logo-fallback">
+      <div class="nav-logo-name">🏛 SHIV REALTY</div>
+      <div class="nav-logo-sub">Est. 2016 · Ahmedabad</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#areas" class="nav-link">Areas</a>
+    <a href="#about" class="nav-link">About Us</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">☀️</button>
+    <button class="nav-cta" onclick="scrollTo('#contact')">📞 Enquire Now</button>
+  </div>
+  <button class="nav-mobile-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button style="position:absolute;top:20px;right:20px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text);" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#projects" class="nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Projects</a>
+  <a href="#services" class="nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Services</a>
+  <a href="#areas" class="nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Areas</a>
+  <a href="#about" class="nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">About Us</a>
+  <a href="#contact" class="nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+  <button class="btn-gold" onclick="scrollTo('#contact');document.getElementById('mobileMenu').classList.remove('open')">📞 Enquire Now</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <canvas class="hero-particles" id="particleCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span><span class="hero-badge-text">Trusted Since 2016 · Ahmedabad</span></div>
+    <h1 class="hero-title">Find Your <em>Dream Home</em> in West Ahmedabad</h1>
+    <p class="hero-desc">Shiv Realty — your trusted channel partner for premium residential & commercial properties in South Bopal, Shela, Zundal, Science City and beyond.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">🏗️ Explore Projects</button>
+      <button class="btn-outline" onclick="openWhatsApp()">💬 WhatsApp Us</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hero-card main">
+        <div class="hero-prop-img">🏙️</div>
+        <div class="hero-prop-name">West Ahmedabad Premium</div>
+        <div class="hero-prop-price">₹45L – ₹4.5Cr</div>
+      </div>
+      <div class="hero-card float1">
+        <div class="hero-stat-val">500+</div>
+        <div class="hero-stat-label">Families Served</div>
+      </div>
+      <div class="hero-card float2">
+        <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);margin-bottom:6px;">🏆 Top Rated</div>
+        <div style="font-size:0.85rem;font-weight:600;">⭐⭐⭐⭐⭐</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-top:4px;">Google Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span><div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band" id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal"><div class="stat-num" data-count="500">0</div><div class="stat-lbl">Happy Families</div></div>
+    <div class="stat-item reveal" style="transition-delay:0.1s"><div class="stat-num" data-count="9">0</div><div class="stat-lbl">Premium Areas</div></div>
+    <div class="stat-item reveal" style="transition-delay:0.2s"><div class="stat-num" data-count="50">0</div><div class="stat-lbl">Developer Partners</div></div>
+    <div class="stat-item reveal" style="transition-delay:0.3s"><div class="stat-num" data-count="8">0</div><div class="stat-lbl">Years of Excellence</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div class="section-inner">
+    <div class="reveal"><div class="tag">What We Do</div></div>
+    <h2 class="section-title reveal">End-to-End Real Estate <em>Services</em></h2>
+    <p class="section-sub reveal">From finding your ideal property to registration — we guide you at every step.</p>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:0.05s">
+        <div class="service-icon">🏠</div>
+        <div class="service-name">Residential Properties</div>
+        <div class="service-desc">2BHK, 3BHK and luxury 4BHK apartments and villas from top-rated developers across West Ahmedabad.</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-icon">🏢</div>
+        <div class="service-name">Commercial Properties</div>
+        <div class="service-desc">Office spaces, shops, showrooms and IT parks in prime commercial corridors of Ahmedabad.</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.15s">
+        <div class="service-icon">🌿</div>
+        <div class="service-name">Plots & Land</div>
+        <div class="service-desc">RERA-approved residential and commercial plots in fast-growing micro-markets near Shelaj, Wapa, Charoli.</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-icon">🏦</div>
+        <div class="service-name">Home Loan Assistance</div>
+        <div class="service-desc">Dedicated loan desk with tie-ups across leading banks and NBFCs for fast approvals at best rates.</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.25s">
+        <div class="service-icon">📋</div>
+        <div class="service-name">Legal & Documentation</div>
+        <div class="service-desc">RERA verification, sale deed drafting, registration assistance, and complete legal due diligence.</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-icon">📈</div>
+        <div class="service-name">Investment Advisory</div>
+        <div class="service-desc">Market analysis, ROI projections and personalized investment guidance to grow your wealth through property.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="reveal"><div class="tag">Current Projects</div></div>
+    <h2 class="section-title reveal">Handpicked Projects <em>We Recommend</em></h2>
+    <p class="section-sub reveal">Exclusively curated from trusted developers in West Ahmedabad — verified, RERA-approved, and channel partner endorsed.</p>
+    <div class="projects-filter reveal">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="Residential">Residential</button>
+      <button class="filter-btn" data-filter="Commercial">Commercial</button>
+      <button class="filter-btn" data-filter="Township">Township</button>
+      <button class="filter-btn" data-filter="Plots">Plots</button>
+      <button class="filter-btn" data-filter="Luxury">Luxury</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas" class="areas-bg">
+  <div class="section-inner">
+    <div class="reveal"><div class="tag">Areas We Cover</div></div>
+    <h2 class="section-title reveal">West Ahmedabad's <em>Prime Locations</em></h2>
+    <p class="section-sub reveal">We specialize in the fastest-growing residential and commercial corridors of Ahmedabad.</p>
+    <div class="areas-grid" id="areasGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="section-inner">
+    <div class="whyus-grid">
+      <div class="whyus-img reveal-left">
+        <div class="whyus-main-card">
+          <img src="Shivrealtylogo.png" alt="Shiv Realty" style="height:60px;width:auto;object-fit:contain;z-index:1;" onerror="this.style.display='none'">
+          <div class="whyus-logo-big" id="why-logo-text">🏛 SHIV REALTY</div>
+          <div class="whyus-est">Your Trusted Partner Since 2016</div>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.55);margin-top:12px;z-index:1;line-height:1.6;">Professional Real Estate Channel Partner<br>Ahmedabad, Gujarat, India</p>
+          <div class="whyus-float f1">
+            <div class="whyus-float-num">500+</div>
+            <div class="whyus-float-label">Families Helped</div>
+          </div>
+          <div class="whyus-float f2">
+            <div class="whyus-float-num">8+</div>
+            <div class="whyus-float-label">Years Active</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="tag">Why Choose Us</div>
+        <h2 class="section-title">Your Growth Is <em>Our Mission</em></h2>
+        <p class="section-sub" style="margin-bottom:32px;">Founded in 2016, Shiv Realty has grown from a local consultancy into one of West Ahmedabad's most trusted channel partners — helping 500+ families find their dream home.</p>
+        <div class="whyus-points">
+          <div class="whyus-point"><div class="whyus-point-icon">🔐</div><div><div class="whyus-point-title">RERA Verified Properties Only</div><div class="whyus-point-desc">Every project we recommend is RERA-registered and verified. Zero fraud risk for our clients.</div></div></div>
+          <div class="whyus-point"><div class="whyus-point-icon">🤝</div><div><div class="whyus-point-title">Strong Developer Relationships</div><div class="whyus-point-desc">Official channel partner for 50+ top developers — Godrej, Adani, Sobha, Shivalik, Savvy and more.</div></div></div>
+          <div class="whyus-point"><div class="whyus-point-icon">🎯</div><div><div class="whyus-point-title">West Ahmedabad Specialists</div><div class="whyus-point-desc">Deep local expertise in South Bopal, Shela, Science City corridor — unmatched area knowledge.</div></div></div>
+          <div class="whyus-point"><div class="whyus-point-icon">📞</div><div><div class="whyus-point-title">Post-Sale Support</div><div class="whyus-point-desc">We stay with you from site visit to key handover — loan, registration, documentation, all handled.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="section-inner">
+    <div class="reveal"><div class="tag">Client Stories</div></div>
+    <h2 class="section-title reveal">What Our <em>Clients Say</em></h2>
+    <div class="testimonials-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal"><div class="tag">Get In Touch</div></div>
+    <h2 class="section-title reveal">Start Your Property <em>Journey Today</em></h2>
+    <p class="section-sub reveal" style="margin-bottom:48px;">Our experts are ready to help you find the perfect property. Fill the form or reach us directly.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Phone / WhatsApp</div><div class="contact-val"><a href="tel:+916376898421">+91 63768 98421</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:shivrealty90@gmail.com">shivrealty90@gmail.com</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Location</div><div class="contact-val">Ahmedabad, Gujarat, India<br><span style="font-size:0.85rem;color:var(--text3)">Specialising in West Ahmedabad</span></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div><div class="contact-label">Office Hours</div><div class="contact-val">Monday – Saturday<br><span style="font-size:0.85rem;color:var(--text3)">10:00 AM – 7:00 PM IST</span></div></div>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn-gold" onclick="openWhatsApp()" style="width:100%;justify-content:center;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Chat on WhatsApp
+          </button>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--text);margin-bottom:20px;">Send Us an Enquiry</h3>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Your Name *</label><input class="form-input" placeholder="Full name" id="enqName"></div>
+            <div class="form-group"><label class="form-label">Phone Number *</label><input class="form-input" placeholder="+91 XXXXX XXXXX" id="enqPhone"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Looking For</label>
+            <select class="form-select" id="enqType">
+              <option>2BHK Apartment</option><option>3BHK Apartment</option><option>4BHK Apartment</option>
+              <option>Luxury Villa</option><option>Commercial Office</option><option>Shop / Showroom</option>
+              <option>Residential Plot</option><option>Investment Property</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Budget Range</label>
+            <select class="form-select" id="enqBudget">
+              <option>Under ₹40 Lakhs</option><option>₹40L – ₹70L</option><option>₹70L – ₹1 Crore</option>
+              <option>₹1Cr – ₹2Cr</option><option>₹2Cr – ₹5Cr</option><option>Above ₹5Cr</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Preferred Area</label>
+            <select class="form-select" id="enqArea">
+              <option>South Bopal</option><option>Shela</option><option>Shelaj</option>
+              <option>Wapa</option><option>Vaishno Devi Circle</option><option>Zundal</option>
+              <option>Charoli</option><option>Science City</option><option>Bopal</option>
+              <option>Any Area</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Message (Optional)</label><textarea class="form-textarea" placeholder="Any specific requirements..." id="enqMsg"></textarea></div>
+          <button class="submit-btn" onclick="submitEnquiry()">📩 Submit Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">🏛 SHIV REALTY</div>
+      <div class="footer-brand-desc">Professional Real Estate Channel Partner serving Ahmedabad since 2016. Specializing in premium residential and commercial properties in West Ahmedabad.</div>
+      <div class="footer-socials">
+        <div class="footer-social" title="Facebook">f</div>
+        <div class="footer-social" title="Instagram">in</div>
+        <div class="footer-social" title="YouTube">▶</div>
+        <div class="footer-social" onclick="openWhatsApp()" title="WhatsApp" style="background:#25d36620;border-color:#25d36640;color:#25d366;">💬</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-link" onclick="scrollTo('#projects')">Current Projects</div>
+      <div class="footer-link" onclick="scrollTo('#services')">Our Services</div>
+      <div class="footer-link" onclick="scrollTo('#areas')">Areas We Serve</div>
+      <div class="footer-link" onclick="scrollTo('#about')">About Us</div>
+      <div class="footer-link" onclick="scrollTo('#contact')">Contact</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Areas We Serve</div>
+      <div class="footer-link">South Bopal</div>
+      <div class="footer-link">Shela</div>
+      <div class="footer-link">Shelaj</div>
+      <div class="footer-link">Zundal</div>
+      <div class="footer-link">Science City</div>
+      <div class="footer-link">Vaishno Devi</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-link">📞 +91 63768 98421</div>
+      <div class="footer-link">💬 WhatsApp: 63768 98421</div>
+      <div class="footer-link">📧 shivrealty90@gmail.com</div>
+      <div class="footer-link">📍 Ahmedabad, Gujarat</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Shiv Realty. All rights reserved. | Professional Real Estate Channel Partner</div>
+    <div class="footer-rera">All projects are RERA-registered. Please verify with RERA Gujarat before booking.</div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <div class="wa-tooltip">Chat with us on WhatsApp</div>
+  <div class="wa-btn" onclick="openWhatsApp()">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div id="projModal" style="display:none;" class="modal-overlay" onclick="e=>e.target===this&&closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ============ DATA ============
+const PROJECTS = [
+  {id:1,name:"Godrej Garden City",developer:"Godrej Properties",location:"Zundal – SG Highway",area:"Zundal",type:"Township",config:"2/3/4 BHK Apartments",priceMin:7500000,priceMax:22000000,status:"Ongoing",possession:"Ready + New Phase",rera:"PR/GJ/GANDHINAGAR/GANDHINAGAR/AA01AA09631/210624",emoji:"🏙️",featured:true,color:"#1a472a",desc:"Godrej Garden City is a meticulously planned integrated township spread across 140+ acres near Zundal, Ahmedabad. Offering 2, 3 and 4 BHK luxury residences with lush green landscapes, top-class amenities and excellent connectivity to SG Highway and GIFT City.",amenities:["Swimming Pool","Clubhouse","Gymnasium","24×7 Security","Landscaped Gardens","Kids Zone","Jogging Track","Multi-Purpose Hall","Amphitheatre","Cricket Ground"],highlights:["140+ acres township","10,000+ families","RERA approved","Near GIFT City"]},
+  {id:2,name:"Adani Shantigram",developer:"Adani Realty",location:"Near Vaishno Devi – SG Highway",area:"Vaishno Devi",type:"Township",config:"2/3/4 BHK + Villas",priceMin:9500000,priceMax:45000000,status:"Ongoing",possession:"Phase-wise delivery",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08050",emoji:"🌇",featured:true,color:"#0c3547",desc:"Adani Shantigram is one of India's most prestigious integrated townships sprawling over 600 acres. Offering ultra-luxury residences, villas, retail zones and a world-class sports facility on the banks of Sabarmati — a city within a city.",amenities:["Private Sports Club","International School","Hospital","Shopping Mall","Golf Course","Swimming Pool","Clubhouse","24×7 Concierge","EV Charging","Smart Home"],highlights:["600+ acres master plan","Sabarmati riverfront","International school","Grade-A sports club"]},
+  {id:3,name:"Sobha City Ahmedabad",developer:"Sobha Ltd",location:"South Bopal – Bopal Ring Road",area:"South Bopal",type:"Residential",config:"2/3/4 BHK Apartments",priceMin:8500000,priceMax:28000000,status:"Ongoing",possession:"Dec 2025 – Jun 2026",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08051",emoji:"🏢",featured:true,color:"#2d1b69",desc:"Sobha City brings Sobha's legendary construction quality to Ahmedabad. High-rise luxury apartments with panoramic views, premium fittings and world-class amenities in the heart of South Bopal.",amenities:["Temperature-Controlled Pool","Gymnasium","Spa","Sky Lounge","Kids Zone","Concierge","Smart Intercom","Landscaped Garden","EV Charging","Solar Power"],highlights:["Sobha quality finish","High-rise towers","IGBC Green certified","Vastu compliant"]},
+  {id:4,name:"Savvy Swaraaj",developer:"Savvy Infrastructure",location:"South Bopal, Ahmedabad",area:"South Bopal",type:"Residential",config:"2/3 BHK Apartments",priceMin:5500000,priceMax:11000000,status:"Ready to Move",possession:"Ready to Move",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08052",emoji:"🏠",featured:false,color:"#1a3a52",desc:"Savvy Swaraaj offers thoughtfully designed 2 and 3 BHK homes in the premium South Bopal micro-market. Ready-to-move inventory available with top-class amenities and excellent social infrastructure nearby.",amenities:["Swimming Pool","Clubhouse","Gymnasium","24×7 Security","Power Backup","Landscaped Garden","Kids Play Area","CCTV Surveillance","Intercom","Parking"],highlights:["Ready to move","Vastu compliant","Prime South Bopal location","All clearances done"]},
+  {id:5,name:"Shivalik Regalia",developer:"Shivalik Group",location:"Shela, Ahmedabad",area:"Shela",type:"Luxury",config:"3/4 BHK Luxury Residences",priceMin:12000000,priceMax:25000000,status:"Ongoing",possession:"Jun 2026",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08053",emoji:"👑",featured:false,color:"#3d1f00",desc:"Shivalik Regalia redefines luxury living in Shela. Expansive 3 and 4 BHK residences with premium international finishes, smart home technology and exclusive amenities in Ahmedabad's most sought-after address.",amenities:["Infinity Pool","Spa & Wellness","Grand Clubhouse","Concierge Service","Smart Home Automation","Private Terrace","EV Charging","Solar Panels","Rooftop Lounge","Indoor Sports"],highlights:["Smart home automation","Premium Italian marble","Private terraces available","Exclusive 48 units only"]},
+  {id:6,name:"Gala Coral",developer:"Gala Group",location:"Science City Road, Ahmedabad",area:"Science City",type:"Residential",config:"2/3 BHK Apartments",priceMin:6500000,priceMax:14000000,status:"Ongoing",possession:"Mar 2026",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08054",emoji:"🌊",featured:false,color:"#0a3d62",desc:"Gala Coral on Science City Road offers excellent value with its proximity to commercial hubs. Ideal for working professionals and investors looking for rental-yield focused properties on the IT corridor.",amenities:["Swimming Pool","Gymnasium","Clubhouse","24×7 Security","Power Backup","Garden","Kids Play Area","Intercom","Ample Parking","Yoga Deck"],highlights:["IT corridor location","High rental demand","Easy metro connectivity","Near ISKCON & Science City"]},
+  {id:7,name:"Maple Woods",developer:"Maple Group",location:"South Bopal, Ahmedabad",area:"South Bopal",type:"Residential",config:"2/3 BHK Apartments",priceMin:5200000,priceMax:9500000,status:"Upcoming",possession:"Dec 2026",rera:"Applied",emoji:"🌳",featured:false,color:"#1e3a1e",desc:"Maple Woods is an upcoming residential project offering lush green living in South Bopal. With a focus on open spaces and natural surroundings, this project offers budget-friendly yet premium homes.",amenities:["Swimming Pool","Gymnasium","Children's Park","Jogging Track","24×7 Security","Power Backup","Clubhouse","Yoga Lawn"],highlights:["Green certified design","Upcoming launch — best prices","Pre-launch offers available","Channel partner exclusive pricing"]},
+  {id:8,name:"Pramukh Sky",developer:"Pramukh Group",location:"Shela, Ahmedabad",area:"Shela",type:"Residential",config:"2/3/4 BHK Sky Residences",priceMin:6800000,priceMax:16000000,status:"Ongoing",possession:"Sep 2025",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08055",emoji:"🌤️",featured:false,color:"#1a2a4a",desc:"Pramukh Sky stands tall on the Shela skyline with its bold high-rise design. Enjoy panoramic city views from premium sky residences with modern amenities and Pramukh's trusted quality.",amenities:["Sky Deck","Infinity Pool","Gymnasium","Clubhouse","Smart Security","EV Charging","Landscaped Podium","Concierge","Power Backup","24×7 CCTV"],highlights:["20+ storey high rise","Panoramic city views","Sky lounge exclusive","Near South Bopal junction"]},
+  {id:9,name:"Ganesh Meridian",developer:"Ganesh Housing",location:"Science City, Ahmedabad",area:"Science City",type:"Commercial",config:"Office Spaces 400–5000 sqft",priceMin:8000000,priceMax:35000000,status:"Ready to Move",possession:"Ready to Move",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/COM08001",emoji:"🏗️",featured:false,color:"#1f1f1f",desc:"Ganesh Meridian is a Grade-A commercial complex on Science City Road, ideal for IT companies, startups and corporate offices. LEED-rated building with 24×7 facility management and excellent parking.",amenities:["Central AC","High-Speed Elevators","Food Court","ATM","Conference Rooms","24×7 Security","CCTV","Power Backup","EV Charging","Visitor Parking"],highlights:["Grade-A commercial","LEED certified","Fully loaded plug-and-play options","Near Science City interchange"]},
+  {id:10,name:"Venus Atlantis Corporate Park",developer:"Venus Infrastructure",location:"Near Science City, Ahmedabad",area:"Science City",type:"Commercial",config:"IT / Commercial Offices 500–8000 sqft",priceMin:9500000,priceMax:60000000,status:"Ready to Move",possession:"Ready to Move",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/COM08002",emoji:"🌐",featured:false,color:"#0a0a2e",desc:"Venus Atlantis Corporate Park is a landmark IT park destination on the Science City corridor with multiple corporate tenants. Excellent connectivity and premium specifications make it the first choice for IT/ITES companies.",amenities:["Server Room Provision","Central AC","High-Speed Fiber","Cafeteria","Conference Facility","24×7 Security","CCTV","Generator Backup","Visitor Management","EV Charging"],highlights:["IT park specifications","Established corporate tenants","High rental yield","Science City exit proximity"]},
+  {id:11,name:"Nirman Solitaire",developer:"Nirman Group",location:"Shelaj, Ahmedabad",area:"Shelaj",type:"Residential",config:"3/4 BHK Row Houses",priceMin:11000000,priceMax:22000000,status:"Ongoing",possession:"Mar 2026",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/AA08056",emoji:"🏡",featured:false,color:"#3d2200",desc:"Nirman Solitaire offers spacious row houses and villa-style residences in the serene Shelaj micromarket. Perfect for families seeking ground-plus-one privacy with community living benefits.",amenities:["Private Garden","Community Pool","Clubhouse","Jogging Park","24×7 Security","Power Backup","Smart Locks","EV Charging","CCTV","Grand Entrance Gate"],highlights:["Private garden with every unit","3000–4500 sqft homes","Gated township","15 min from SP Ring Road"]},
+  {id:12,name:"Sigma The Address",developer:"Sigma Group",location:"SG Highway, Ahmedabad",area:"Zundal",type:"Commercial",config:"Office / Retail / Showrooms",priceMin:15000000,priceMax:80000000,status:"Ongoing",possession:"Jun 2025",rera:"PR/GJ/AHMEDABAD/AHMEDABAD CITY/COM08003",emoji:"🏙️",featured:false,color:"#1a1a1a",desc:"Sigma The Address is SG Highway's newest commercial landmark — a mixed-use high street development combining premium offices, luxury retail and fine dining. The ultimate corporate address in Ahmedabad.",amenities:["Central AC","Grand Lobby","High-Speed Elevators","Food Court","Valet Parking","Conference Centre","Lounge","24×7 Security","CCTV","EV Charging"],highlights:["SG Highway frontage","Mixed-use development","Luxury retail on ground floor","Sky office floors available"]},
+  {id:13,name:"Wapa Greens Township",developer:"Local Developer Consortium",location:"Wapa, Near Shelaj",area:"Wapa",type:"Plots",config:"Residential Plots 200–500 sq yd",priceMin:3500000,priceMax:9500000,status:"Upcoming",possession:"NA — Plotted",rera:"Applied",emoji:"🌱",featured:false,color:"#1a3a1a",desc:"RERA-approved plotted development in the rapidly growing Wapa micromarket near Shelaj. Excellent opportunity for self-construction and investment as infrastructure development in this corridor accelerates.",amenities:["Gated Township","Wide Internal Roads","Underground Utilities","Street Lighting","Sewage Treatment","Landscaped Parks","24×7 Security"],highlights:["RERA approved plots","Near Shelaj–Bavla highway","100% clear title","Upcoming metro influence zone"]},
+  {id:14,name:"Lodha Ahmedabad",developer:"Lodha Group",location:"South Bopal – Premium",area:"South Bopal",type:"Luxury",config:"3/4 BHK Ultra-Premium",priceMin:18000000,priceMax:50000000,status:"Upcoming",possession:"2027",rera:"Applied",emoji:"💎",featured:true,color:"#1a0530",desc:"Lodha brings its world-renowned luxury living philosophy to Ahmedabad with an ultra-premium development in South Bopal. World-class design, extraordinary amenities and the Lodha signature of quality.",amenities:["Private Club","Infinity Pools","Spa & Wellness","Concierge 24×7","Smart Home AI","Private Cinema","Sports Courts","EV Fleet","Rooftop Garden","Fine Dining"],highlights:["Lodha Mumbai quality","Pre-launch pricing","Ultra luxury segment","World-class design partner"]},
+  {id:15,name:"Charoli Greens Plots",developer:"Multiple Developers",location:"Charoli, Ahmedabad",area:"Charoli",type:"Plots",config:"NA Plots 150–1000 sq yd",priceMin:2500000,priceMax:15000000,status:"Ongoing",possession:"NA — Plot",rera:"Multiple",emoji:"🌿",featured:false,color:"#1a2e1a",desc:"Premium NA-approved residential plots in Charoli — one of Ahmedabad's fastest developing areas near Gandhinagar border. Growing social infrastructure and excellent future appreciation potential.",amenities:["Clear Title","NA Permission","Road Access","Utility Connection Ready","Gated Options Available","Vastu-Compliant Layouts"],highlights:["Near Gandhinagar border","BRTS connectivity","IT sector growth influence","Multiple size options"]},
+];
+
+const AREAS = [
+  {name:"South Bopal",icon:"🏙️",desc:"Premium residential hub",projects:PROJECTS.filter(p=>p.area==="South Bopal").length,featured:true},
+  {name:"Shela",icon:"🌆",desc:"Luxury villas & high-rise",projects:PROJECTS.filter(p=>p.area==="Shela").length,featured:true},
+  {name:"Shelaj",icon:"🏡",desc:"Row houses & plots",projects:PROJECTS.filter(p=>p.area==="Shelaj").length,featured:false},
+  {name:"Wapa",icon:"🌱",desc:"Emerging plotted dev.",projects:PROJECTS.filter(p=>p.area==="Wapa").length,featured:false},
+  {name:"Vaishno Devi",icon:"🏛️",desc:"Township & SG Highway",projects:PROJECTS.filter(p=>p.area==="Vaishno Devi").length,featured:false},
+  {name:"Zundal",icon:"🌇",desc:"Godrej Garden City belt",projects:PROJECTS.filter(p=>p.area==="Zundal").length,featured:true},
+  {name:"Charoli",icon:"🌿",desc:"NA plots & affordable",projects:PROJECTS.filter(p=>p.area==="Charoli").length,featured:false},
+  {name:"Science City",icon:"🔬",desc:"IT & commercial corridor",projects:PROJECTS.filter(p=>p.area==="Science City").length,featured:true},
+];
+
+const TESTIMONIALS = [
+  {name:"Rajesh Mehta",initials:"RM",location:"Booked 3BHK in South Bopal",stars:5,text:"Shiv Realty made my home buying journey incredibly smooth. Ajay sir personally guided me through every step — from shortlisting to registration. Got the best deal on my South Bopal flat!",src:"Savvy Swaraaj"},
+  {name:"Priya & Karan Shah",initials:"PS",location:"Purchased at Godrej Garden City",stars:5,text:"We were confused about the Zundal area projects. The team at Shiv Realty was patient, showed us 5 options and helped us compare. Booked our dream 3BHK at Godrej Garden City!",src:"Godrej Garden City"},
+  {name:"Suresh Patel",initials:"SP",location:"Commercial Office at Science City",stars:5,text:"Needed a 2000 sqft office urgently. Aniket from Shiv Realty arranged 4 site visits in one day and we finalized Venus Atlantis. Professional team, zero pressure selling.",src:"Venus Atlantis"},
+  {name:"Anita Joshi",initials:"AJ",location:"Villa at Shela Township",stars:5,text:"From WhatsApp enquiry to moving in — Shiv Realty was with us at every step. They even helped with our home loan! Highly recommend for Shela and South Bopal properties.",src:"Shivalik Regalia"},
+  {name:"Deepak Agarwal",initials:"DA",location:"Plot Investment at Charoli",stars:5,text:"I was looking to invest in plots near Ahmedabad. The team provided detailed analysis of Charoli vs Wapa options. Made an informed decision. Great post-sale support too!",src:"Charoli Greens"},
+  {name:"Meena & Rohit Nair",initials:"MN",location:"2BHK at Science City",stars:5,text:"Being from outside Ahmedabad, we were nervous. Shiv Realty assigned us a dedicated consultant who virtually toured us through projects. Booked Gala Coral remotely!",src:"Gala Coral"},
+];
+
+// ============ THEME ============
+const html = document.documentElement;
+let isDark = false;
+const toggle = document.getElementById('themeToggle');
+toggle.addEventListener('click', () => {
+  isDark = !isDark;
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  toggle.textContent = isDark ? '☀️' : '🌙';
+});
+
+// ============ NAVBAR ============
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ============ PARTICLES ============
+(function() {
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 70; i++) {
+    particles.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*2+0.5, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, op: Math.random()*0.4+0.1 });
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    // Building silhouettes
+    const bldgs = [
+      {x:0.08,w:0.04,h:0.55},{x:0.14,w:0.03,h:0.45},{x:0.18,w:0.05,h:0.65},
+      {x:0.25,w:0.04,h:0.50},{x:0.30,w:0.06,h:0.72},{x:0.37,w:0.03,h:0.42},
+      {x:0.42,w:0.05,h:0.60},{x:0.75,w:0.04,h:0.55},{x:0.82,w:0.06,h:0.70},
+      {x:0.90,w:0.04,h:0.48},{x:0.95,w:0.05,h:0.62}
+    ];
+    bldgs.forEach(b=>{
+      const bh = H*b.h;
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      ctx.fillRect(W*b.x, H-bh, W*b.w, bh);
+      // Windows
+      ctx.fillStyle = 'rgba(184,134,11,0.2)';
+      for(let wy=H-bh+8; wy<H-10; wy+=14) {
+        for(let wx=W*b.x+4; wx<W*b.x+W*b.w-6; wx+=10) {
+          if(Math.random()>0.4) ctx.fillRect(wx,wy,5,7);
+        }
+      }
+    });
+    // Particles
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${p.op})`;
+      ctx.fill();
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+    });
+    // Connection lines
+    for(let i=0;i<particles.length;i++) {
+      for(let j=i+1;j<particles.length;j++) {
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<80) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(184,134,11,${0.08*(1-d/80)})`;
+          ctx.lineWidth=0.5; ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ============ RENDER PROJECTS ============
+let activeFilter = 'all';
+function fmtP(n) {
+  if(n>=10000000) return `₹${(n/10000000).toFixed(1)}Cr`;
+  if(n>=100000) return `₹${(n/100000).toFixed(0)}L`;
+  return `₹${n.toLocaleString()}`;
+}
+const statusCfg = {
+  "Ongoing":{ bg:"#16531620",color:"#3eb888",border:"#3eb88840" },
+  "Ready to Move":{ bg:"#b8860b20",color:"#b8860b",border:"#b8860b40" },
+  "Upcoming":{ bg:"#4a80e820",color:"#4a80e8",border:"#4a80e840" },
+};
+const typeCfg = {
+  "Residential":{ bg:"#1a3a5220",emoji:"🏠" },
+  "Commercial":{ bg:"#1a1a1a20",emoji:"🏢" },
+  "Township":{ bg:"#1a3a2a20",emoji:"🌇" },
+  "Luxury":{ bg:"#3d220020",emoji:"💎" },
+  "Plots":{ bg:"#1a3a1a20",emoji:"🌿" },
+};
+function renderProjects(filter) {
+  const grid = document.getElementById('projectsGrid');
+  const items = filter==='all' ? PROJECTS : PROJECTS.filter(p=>p.type===filter);
+  if(items.length===0){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text3)">No projects found in this category.</div>';return;}
+  grid.innerHTML = items.map(p=>{
+    const sc = statusCfg[p.status]||{bg:'#88888820',color:'#888',border:'#88888840'};
+    const tc = typeCfg[p.type]||{bg:'#1a1a1a20',emoji:'🏗️'};
+    return `
+      <div class="proj-card reveal" data-id="${p.id}" onclick="openProject(${p.id})">
+        <div class="proj-img" style="background:linear-gradient(135deg,${tc.bg},${p.color}40,#1a1a2e)">
+          <div class="proj-img-inner">${p.emoji}</div>
+          <div class="proj-img-overlay"></div>
+          ${p.featured?'<div class="proj-featured">⭐ Featured</div>':''}
+          <div class="proj-badge" style="background:${sc.bg};color:${sc.color};border:1px solid ${sc.border}">${p.status}</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-developer">${p.developer}</div>
+          <div class="proj-name">${p.name}</div>
+          <div class="proj-location">📍 ${p.location}</div>
+          <div class="proj-meta">
+            <div><div class="proj-price">${fmtP(p.priceMin)} – ${fmtP(p.priceMax)}</div><div class="proj-config">${p.config}</div></div>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-possession">🗓 ${p.possession}</div>
+          <button class="proj-btn">View Details →</button>
+        </div>
+      </div>`;
+  }).join('');
+  setTimeout(()=>observeReveal(),50);
+}
+
+// ============ PROJECT FILTERS ============
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    activeFilter = this.dataset.filter;
+    renderProjects(activeFilter);
+  });
+});
+
+// ============ AREAS ============
+function renderAreas() {
+  const grid = document.getElementById('areasGrid');
+  grid.innerHTML = AREAS.map((a,i)=>`
+    <div class="area-card ${a.featured?'featured':''} reveal" style="transition-delay:${i*0.06}s">
+      <div class="area-icon">${a.icon}</div>
+      <div class="area-name">${a.name}</div>
+      <div class="area-sub">${a.desc}</div>
+      <div style="margin-top:8px;font-size:0.72rem;color:var(--gold);font-weight:600;">${a.projects} Projects Listed</div>
+    </div>`).join('');
+}
+
+// ============ TESTIMONIALS ============
+function renderTestimonials() {
+  const grid = document.getElementById('testiGrid');
+  grid.innerHTML = TESTIMONIALS.map((t,i)=>`
+    <div class="testi-card reveal" style="transition-delay:${i*0.08}s">
+      <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+      <div class="testi-text">"${t.text}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.initials}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-meta">${t.location} · ${t.src}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ============ PROJECT MODAL ============
+function openProject(id) {
+  const p = PROJECTS.find(x=>x.id===id);
+  if(!p) return;
+  const sc = statusCfg[p.status]||{color:'#888'};
+  const tc = typeCfg[p.type]||{bg:'#1a1a1a20',emoji:'🏗️'};
+  const waMsg = encodeURIComponent(`Hi Shiv Realty! I'm interested in ${p.name} by ${p.developer} at ${p.location}. Please share more details.`);
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-proj-img" style="background:linear-gradient(135deg,${tc.bg},${p.color}40,#1a1a2e)">
+      <div style="font-size:5rem">${p.emoji}</div>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+        <div class="modal-developer">${p.developer}</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-title">${p.name}</div>
+      <div class="modal-location">📍 ${p.location}</div>
+      <div class="modal-grid">
+        <div class="modal-info-item"><div class="modal-info-label">Price Range</div><div class="modal-info-val gold">${fmtP(p.priceMin)} – ${fmtP(p.priceMax)}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Configuration</div><div class="modal-info-val">${p.config}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Status</div><div class="modal-info-val" style="color:${sc.color}">${p.status}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Possession</div><div class="modal-info-val">${p.possession}</div></div>
+        <div class="modal-info-item" style="grid-column:1/-1"><div class="modal-info-label">RERA Number</div><div class="modal-info-val" style="font-size:0.82rem">${p.rera}</div></div>
+      </div>
+      <div class="modal-info-label" style="margin-bottom:10px;">Key Highlights</div>
+      <div class="modal-amenities" style="margin-bottom:16px;">
+        ${p.highlights.map(h=>`<span class="amenity-tag" style="background:var(--gold-dim);color:var(--gold)">✓ ${h}</span>`).join('')}
+      </div>
+      <div class="modal-info-label" style="margin-bottom:10px;">Amenities</div>
+      <div class="modal-amenities">${p.amenities.map(a=>`<span class="amenity-tag">${a}</span>`).join('')}</div>
+      <div class="modal-desc">${p.desc}</div>
+      <div class="modal-actions">
+        <button class="btn-modal-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeModal()">📩 Book Site Visit</button>
+        <a class="btn-modal-wa" href="https://wa.me/916376898421?text=${waMsg}" target="_blank">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp Enquiry
+        </a>
+      </div>
+    </div>`;
+  const overlay = document.getElementById('projModal');
+  overlay.style.display='flex';
+  overlay.onclick = e=>{ if(e.target===overlay) closeModal(); };
+}
+function closeModal() { document.getElementById('projModal').style.display='none'; }
+
+// ============ ENQUIRY FORM ============
+function submitEnquiry() {
+  const name = document.getElementById('enqName').value.trim();
+  const phone = document.getElementById('enqPhone').value.trim();
+  if(!name||!phone){ alert('Please enter your name and phone number.'); return; }
+  const type = document.getElementById('enqType').value;
+  const budget = document.getElementById('enqBudget').value;
+  const area = document.getElementById('enqArea').value;
+  const msg = document.getElementById('enqMsg').value;
+  const waMsg = encodeURIComponent(`🏠 *New Enquiry — Shiv Realty Website*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n🏡 Looking For: ${type}\n💰 Budget: ${budget}\n📍 Area: ${area}\n📝 Message: ${msg||'—'}`);
+  window.open(`https://wa.me/916376898421?text=${waMsg}`, '_blank');
+}
+
+// ============ WHATSAPP ============
+function openWhatsApp() {
+  window.open('https://wa.me/916376898421?text=Hi%20Shiv%20Realty!%20I%27m%20looking%20for%20property%20in%20Ahmedabad.%20Please%20help%20me.','_blank');
+}
+
+// ============ REVEAL ANIMATIONS ============
+function observeReveal() {
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  },{ threshold: 0.1 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{ if(!el.classList.contains('visible')) observer.observe(el); });
+}
+
+// ============ COUNTER ANIMATION ============
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = parseInt(el.dataset.count);
+    let current = 0;
+    const step = target/50;
+    const timer = setInterval(()=>{
+      current = Math.min(current+step, target);
+      el.textContent = Math.floor(current)+(target>=100?'+':'');
+      if(current>=target) clearInterval(timer);
+    },30);
+  });
+}
+const statsObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) { animateCounters(); statsObserver.disconnect(); } });
+},{threshold:0.3});
+statsObserver.observe(document.querySelector('.stats-band'));
+
+// ============ SCROLL HELPER ============
+function scrollTo(selector) { document.querySelector(selector)?.scrollIntoView({behavior:'smooth'}); }
+
+// ============ INIT ============
+renderProjects('all');
+renderAreas();
+renderTestimonials();
+setTimeout(observeReveal, 100);
+window.addEventListener('scroll', observeReveal);
+
+// Loading
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('page-loader').classList.add('hidden');
+    setTimeout(()=>document.getElementById('page-loader').remove(),600);
+  },1600);
+});
+</script>
+</body>
+</html>
